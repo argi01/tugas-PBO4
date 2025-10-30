@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 4</title>
+</head>
+<body>
+<script>
+  //Contoh Publik
+  class Public {
+  constructor(name) {
+    this.name = name; // Public field
+  }
+
+  greet() {
+    console.log(`Hello, my name is ${this.name}`);
+  }
+}
+
+const public = new Public('Alice');
+public.greet(); // Output: Hello, my name is Alice
+console.log(public.name); // Output: Alice
+
+
+  
+//Contoh Private
+class Private {
+  #age; // Private field
+
+  constructor(age) {
+    this.#age = age;
+  }
+
+  getAge() {
+    return this.#age;
+  }
+}
+
+const private = new Private(30);
+console.log(private.getAge()); // Output: 30
+//console.log(private.#age); akan eror, karena tidak bisa dipanggil secara langsung
+
+
+
+  
+//Contoh Protected
+class Protected {
+  constructor(name) {
+    this._name = name; // Protected field (by convention)
+  }
+
+  greet() {
+    console.log(`Hello, my name is ${this._name}`);
+  }
+}
+
+class Extended extends Protected {
+  changeName(newName) {
+    this._name = newName; // Accessing protected field
+  }
+}
+
+const person = new Extended('Bob');
+person.greet(); // Output: Hello, my name is Bob
+person.changeName('Charlie');
+person.greet(); // Output: Hello, my name is Charlie
+
+
+</script>
+</body>
+</html>
